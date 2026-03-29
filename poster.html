@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pipeline Diagram — Methodology & Technologies</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#06b6d4; --muted:#9ca3af;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#071028 0%, #071428 100%);color:#e6eef6;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:40px}
+    .canvas{width:100%;max-width:1200px}
+    h1{font-size:20px;margin:0 0 18px;color:var(--accent);letter-spacing:0.6px}
+
+    /* Pipeline container */
+    .pipeline-wrap{background:rgba(255,255,255,0.02);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:18px;align-items:center;box-shadow:0 6px 24px rgba(2,6,23,0.6)}
+    .stage-row{display:flex;gap:18px;align-items:center;width:100%;justify-content:center;flex-wrap:wrap}
+
+    .stage{
+      background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.04);
+      padding:22px 18px;border-radius:12px;min-width:160px;max-width:200px;text-align:center;position:relative;
+      transition:transform .22s ease,box-shadow .22s ease;cursor:default
+    }
+    .stage:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(0,0,0,0.5)}
+    .stage .num{font-weight:700;color:var(--accent);font-size:13px;letter-spacing:0.6px}
+    .stage .title{font-weight:700;margin-top:8px;font-size:16px}
+    .stage .desc{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.25}
+
+    /* Arrow using SVG wrapper */
+    .arrow{width:60px;height:42px;display:flex;align-items:center;justify-content:center}
+
+    /* Center large label */
+    .center-large{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:6px}
+    .center-large .label{font-size:24px;font-weight:800}
+    .center-large .sub{font-size:13px;color:var(--muted)}
+
+    /* Footer actions */
+    .actions{display:flex;gap:10px;margin-top:12px}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:var(--muted);font-size:13px}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#7c3aed);border:none;color:#021018}
+
+    @media (max-width:760px){
+      .stage{min-width:140px}
+      .arrow{transform:rotate(90deg)}
+      .stage-row{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="center-large">
+      <div class="label">Methodology &amp; Technologies</div>
+      <div class="sub">Pipeline Diagram — center area, large</div>
+    </div>
+
+    <div class="pipeline-wrap" role="region" aria-label="Data pipeline diagram">
+
+      <div class="stage-row">
+        <div class="stage" id="s1">
+          <div class="num">01</div>
+          <div class="title">Data Collection</div>
+          <div class="desc">Sensors, logs, databases, APIs — raw input.</div>
+        </div>
+
+        <div class="arrow"> 
+          <!-- right arrow -->
+          <svg width="60" height="42" viewBox="0 0 60 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+            <path d="M2 21H46" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M44 9L58 21L44 33" stroke="url(#g)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0" stop-color="#06b6d4"/>
+                <stop offset="1" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="stage" id="s2">
+          <div class="num">02</div>
+          <div class="title">Preprocessing</div>
+          <div class="desc">Cleaning, normalization, imputation, and augmentation.</div>
+        </div>
+
+        <div class="arrow"> 
+          <svg width="60" height="42" viewBox="0 0 60 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+            <path d="M2 21H46" stroke="url(#g2)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M44 9L58 21L44 33" stroke="url(#g2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="g2" x1="0" x2="1">
+                <stop offset="0" stop-color="#06b6d4"/>
+                <stop offset="1" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="stage" id="s3">
+          <div class="num">03</div>
+          <div class="title">Feature Selection</div>
+          <div class="desc">Dimensionality reduction, correlation analysis, embeddings.</div>
+        </div>
+
+        <div class="arrow"> 
+          <svg width="60" height="42" viewBox="0 0 60 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+            <path d="M2 21H46" stroke="url(#g3)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M44 9L58 21L44 33" stroke="url(#g3)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="g3" x1="0" x2="1">
+                <stop offset="0" stop-color="#06b6d4"/>
+                <stop offset="1" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="stage" id="s4">
+          <div class="num">04</div>
+          <div class="title">Model Training</div>
+          <div class="desc">Train, validate, tune hyperparameters, cross-validation.</div>
+        </div>
+
+        <div class="arrow"> 
+          <svg width="60" height="42" viewBox="0 0 60 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+            <path d="M2 21H46" stroke="url(#g4)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M44 9L58 21L44 33" stroke="url(#g4)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="g4" x1="0" x2="1">
+                <stop offset="0" stop-color="#06b6d4"/>
+                <stop offset="1" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="stage" id="s5">
+          <div class="num">05</div>
+          <div class="title">XAI Explanation</div>
+          <div class="desc">SHAP, LIME, attention maps, and model reports for stakeholders.</div>
+        </div>
+
+        <div class="arrow"> 
+          <svg width="60" height="42" viewBox="0 0 60 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+            <path d="M2 21H46" stroke="url(#g5)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M44 9L58 21L44 33" stroke="url(#g5)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="g5" x1="0" x2="1">
+                <stop offset="0" stop-color="#06b6d4"/>
+                <stop offset="1" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="stage" id="s6">
+          <div class="num">06</div>
+          <div class="title">Maintenance + Spare Parts</div>
+          <div class="desc">Monitoring, retraining, maintenance scheduling, spare parts planning.</div>
+        </div>
+      </div>
+
+      <div class="actions" aria-hidden>
+        <button class="btn" onclick="downloadSVG()">Download SVG</button>
+        <button class="btn primary" onclick="highlightXAI()">Highlight XAI</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function highlightXAI(){
+      document.querySelectorAll('.stage').forEach(s=>s.style.borderColor='rgba(255,255,255,0.04)');
+      const x = document.getElementById('s5');
+      x.style.boxShadow='0 18px 40px rgba(124,58,237,0.28)';
+      x.style.border='1px solid rgba(124,58,237,0.9)';
+      x.style.transform='translateY(-8px) scale(1.02)';
+      x.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+
+    function downloadSVG(){
+      // create a minimal svg snapshot of the pipeline row
+      const row = document.querySelector('.stage-row');
+      const rect = row.getBoundingClientRect();
+      const clone = row.cloneNode(true);
+      const wrapper = document.createElement('div');
+      wrapper.style.padding='20px';
+      wrapper.style.background='#fff';
+      wrapper.appendChild(clone);
+
+      const svgData = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns='http://www.w3.org/2000/svg' width='${rect.width}' height='${rect.height}'>`;
+      // Note: producing a perfect SVG export of complex HTML requires more work; this is a placeholder to show functionality.
+      const blob = new Blob([svgData + '</svg>'],{type:'image/svg+xml'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='pipeline.svg'; document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>

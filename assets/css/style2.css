@@ -1,0 +1,112 @@
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+
+}
+
+.modal.show {
+    display: flex;
+    /* flex only when visible */
+    opacity: 1;
+}
+
+.modal-content {
+    background: #fff;
+    border-radius: 12px;
+    width: 70%;
+    height: 80%;
+    padding: 20px;
+    position: relative;
+    transform: scale(0.8);
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    overflow-y: auto;
+}
+
+.modal.show .modal-content {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.modal-content h3 {
+    color: green;
+    padding-top: 30px;
+    margin: 15px 0;
+    text-align: center;
+}
+
+.modal-content p strong {
+    color: green;
+}
+
+.close-btn {
+    position: absolute;
+    top: 5px;
+    right: 30px;
+    font-size: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    color: green;
+}
+
+.modal-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    /* space between image and text */
+    margin: auto;
+}
+
+.modal-content img {
+    width: 350px;
+    /* control image size */
+    height: auto;
+    border-radius: 8px;
+}
+
+.modal-text {
+    flex: 1;
+    padding-top: 15px;
+}
+
+.modal-text span {
+    margin-left: 5px;
+}
+
+.modal-humanitarian img {
+    width: 220px;
+    height: auto;
+    border-radius: 8px;
+}
+
+.modal-humanitarian {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    /* space between image and text */
+    margin-top: 25px;
+       
+}
+.modal-content video{
+    margin: auto;
+
+}
+.Buddy-bot{
+    margin-top: 40px;
+    text-align: center;
+
+}
+.Buddy-bot h4{
+    color: green;
+    font-weight: bold;
+}
